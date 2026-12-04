@@ -1,6 +1,6 @@
-use bevy::prelude::*;
+mod engine;
 
+use engine::app;
 fn main() {
-    App::new()
-    .run();
+    app::run();
 }
