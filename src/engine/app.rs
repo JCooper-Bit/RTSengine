@@ -1,11 +1,13 @@
 use bevy::prelude::*;
 use bevy::camera::ScalingMode;
 use bevy::math::{Vec2, Vec3};
+
+use super::clock::TimingPlugin;
 pub fn run() {
     App::new()
         .add_plugins(DefaultPlugins)
-        .add_systems(Startup, setup)
-        .add_systems(Update)
+        .add_plugins(TimingPlugin)
+        // .add_systems(Startup, setup)
         .run();
 }
 
