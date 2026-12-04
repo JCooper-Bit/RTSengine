@@ -5,7 +5,7 @@ pub fn run() {
     App::new()
         .add_plugins(DefaultPlugins)
         .add_systems(Startup, setup)
-        .add_systems(Update, rotate_objects)
+        .add_systems(Update)
         .run();
 }
 
@@ -24,7 +24,6 @@ fn setup(
         MeshMaterial3d(
             materials.add(Color::srgb(0.3, 0.5, 0.3))
         ),
-
     ));
 
     commands.spawn((
