@@ -2,7 +2,7 @@ use bevy::prelude::*;
 use bevy::camera::ScalingMode;
 use bevy::math::{Vec2, Vec3};
 
-use super::timing::clock::TimingPlugin;
+use super::timing::clock::plugin::TimingPlugin;
 
 
 pub fn run() {
