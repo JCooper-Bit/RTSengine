@@ -2,7 +2,7 @@ use bevy::prelude::*;
 
 use crate::engine::timing::clock::game_speed::GameSpeed;
 use crate::engine::timing::clock::game_time::GameTime;
-
+use crate::engine::timing::scheduler::PendingSimulationTicks;
 #[derive(Resource)]
 pub struct TickTimer {
     pub timer: Timer,
@@ -13,6 +13,7 @@ pub fn tick_driver(
     speed: Res<GameSpeed>,
     mut tick_timer: ResMut<TickTimer>,
     mut game_time: ResMut<GameTime>,
+    mut pending: ResMut<PendingSimulationTicks>,
 ) {
     let multiplier = speed.multiplier();
 
@@ -24,8 +25,6 @@ pub fn tick_driver(
 
     tick_timer.timer.tick(scaled_delta);
 
-    for _ in 0..tick_timer.timer.times_finished_this_tick() {
-        game_time.tick();
-    }
+    pending.0 += tick_timer.timer.times_finished_this_tick() as u64;
 }
 

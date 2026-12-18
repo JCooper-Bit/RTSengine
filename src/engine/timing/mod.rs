@@ -1,2 +1,8 @@
-pub mod clock;
-pub mod scheduler;
+mod clock;
+mod scheduler;
+
+mod plugin;
+
+
+
+pub use plugin::TimingPlugin;
